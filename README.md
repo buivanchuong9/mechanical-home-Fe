@@ -1,4 +1,4 @@
-# Huân Lượng FE
+
 Vue 3 + Vite + TypeScript, router và Pinia đã cài khung.
 
 `npm install` hoặc `pnpm install`, sao chép `.env.example` sang `.env`, `npm run dev`. Build: `npm run build`. Cloudflare Pages: build `npm run build`, output `dist`, đặt VITE_API_URL là HTTPS API.
