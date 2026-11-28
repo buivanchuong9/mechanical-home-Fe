@@ -1,0 +1,6 @@
+<script setup lang="ts">
+const props = defineProps<{ modelValue: Record<string, any> }>();
+const emit = defineEmits<{ 'update:modelValue': [value: Record<string, any>] }>();
+function update(field: string, value: string) { emit('update:modelValue', { ...props.modelValue, [field]: value }); }
+</script>
+<template><div><p class="editor-intro">Mỗi bản ghi tương ứng một buổi. Để ghi cả ngày, lưu riêng buổi sáng và buổi chiều.</p><div class="form-grid"><label>Tên thợ<input :value="modelValue.worker ?? ''" required @input="update('worker', ($event.target as HTMLInputElement).value)"></label><label>Ngày<input :value="modelValue.date ?? ''" type="date" required @input="update('date', ($event.target as HTMLInputElement).value)"></label><label>Buổi<select :value="modelValue.session ?? ''" required @change="update('session', ($event.target as HTMLSelectElement).value)"><option value="">Chọn buổi</option><option value="morning">Sáng</option><option value="afternoon">Chiều</option></select></label><label>Lương mỗi ngày<input :value="modelValue.dailyRate ?? ''" type="number" min="0" step="any" required @input="update('dailyRate', ($event.target as HTMLInputElement).value)"></label><label>Công trình<input :value="modelValue.project ?? ''" @input="update('project', ($event.target as HTMLInputElement).value)"></label></div></div></template>

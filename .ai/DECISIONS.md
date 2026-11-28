@@ -1,0 +1,14 @@
+# Decisions
+- Giữ Vue/Vite và hợp đồng API hiện có; không thêm dependency khi chưa cần.
+- Lazy load theo route; token không gửi tới public inquiry/catalog hay login.
+- Giữ `VITE_API_URL` hiện hành để tránh phá cấu hình; prompt đề xuất `VITE_API_BASE_URL`, cần kế hoạch tương thích khi đổi.
+- Không tạo skill dự án hàng loạt khi chưa có nhu cầu tái sử dụng cụ thể.
+- Hero sử dụng ảnh kiến trúc tạo bằng AI, ghi rõ là ảnh minh họa; thay bằng ảnh công trình được cấp quyền khi có.
+- Tải sản phẩm và công trình độc lập về trạng thái lỗi để một API lỗi không làm mất dữ liệu từ API còn lại.
+- `VITE_API_BASE_URL` được ưu tiên, giữ `VITE_API_URL` làm fallback để không phá deployment hiện có.
+- Không hiển thị đơn giá mặc định không có nguồn; trường đơn giá phác thảo khởi đầu bằng 0.
+- Catalog sử dụng API danh sách hiện có, tìm/lọc/sắp xếp/phân trang cục bộ; chưa giả định endpoint chi tiết hay phân trang server.
+- Backend cùng cấp xác nhận upload JPG/PNG/WebP <= 10 MB, cắt số nguyên và chấm công theo buổi. Không giả lập transaction chấm cả ngày; giao diện yêu cầu lưu hai buổi riêng.
+- Theo yêu cầu người dùng, chuyển trang chủ sang typography sans-serif và ảnh chụp tham khảo Pexels, ghi rõ ảnh không đại diện công trình Huân Lượng. GSAP lazy-load riêng cho showroom và hỗ trợ reduced motion.
+- Nhóm catalogue là lối duyệt theo từ khóa trên các record công khai, không đại diện tồn kho; có thể bỏ sót tên khác cách đặt. Không tự đưa ảnh inline chưa có tệp gốc vào website.
+- Cửa dùng một mô hình hình học chuẩn hóa cho SVG và Three.js. Giới hạn 1–1.000.000 mm nhằm ổn định số học, không đại diện kích thước sản xuất; bề dày 3D là đồ họa minh họa.

@@ -1,0 +1,12 @@
+# Test status
+- Baseline `npm run build`: thất bại, TS2488 ở FileList và TS2339 ở sessionStorage trong template.
+- Sau sửa: `npm run build` thành công (vue-tsc và Vite); bundle route tách riêng.
+- Chưa có cấu hình lint, unit/integration/E2E; chưa chạy browser, Lighthouse hoặc thử với backend.
+- Sau thay đổi showroom: `npm run build` thành công; HTTP GET trang và ảnh hero trả 200 từ Vite local.
+- Browser smoke test không thực hiện được: browser access host unavailable. Chưa kiểm tra viewport, tương tác, console hoặc backend.
+- Sau nâng cấp quản trị: `npm run build` và `git diff --check` thành công. Chưa kiểm thử runtime/browser/backend; không có lint, unit hoặc Playwright được cấu hình.
+- Công cụ: `npm test` qua 3 test về validation, chuyển đổi diện tích và danh sách đoạn cắt; `npm run build` và `git diff --check` thành công. Chưa browser/E2E/backend.
+- Sau form chuyên biệt và đối chiếu backend: `npm test` 6 kiểm thử đạt; `npm run build` và `git diff --check` đạt. Backend localhost:5080 không phản hồi; browser và tích hợp chưa kiểm thử.
+- Sau cập nhật showroom: `npm run build`, `npm test` (6 test) và `git diff --check` thành công. Đã xem hero desktop trong Safari; responsive chưa kiểm tra. Người dùng yêu cầu dừng tự kiểm tra web.
+- Catalogue nhóm hạng mục: 8 unit test qua (bao gồm kiểm tra tiếng Việt có/không dấu và tránh trùng từ), build và `git diff --check` qua. Không chạy browser theo yêu cầu.
+- Door designer: `npm test` 11 test đạt, trong đó 3 test hình học/validation; build đạt nhưng cảnh báo chunk 3D lớn, dynamic import chỉ khi chọn 3D. Chưa kiểm tra WebGL, accessibility hoặc responsive runtime theo yêu cầu không tự kiểm thử web.

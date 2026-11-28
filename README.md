@@ -1,7 +1,17 @@
+# Huân Lượng Smart Workshop — Frontend
 
-Vue 3 + Vite + TypeScript, router và Pinia đã cài khung.
+Frontend Vue 3, TypeScript và Vite gồm showroom, quản lý xưởng và công cụ phác thảo/tính toán. Các luồng dữ liệu cần backend tương thích; giao diện hiện chưa được xác minh với backend production.
 
-`npm install` hoặc `pnpm install`, sao chép `.env.example` sang `.env`, `npm run dev`. Build: `npm run build`. Cloudflare Pages: build `npm run build`, output `dist`, đặt VITE_API_URL là HTTPS API.
+## Chạy local
 
-UI là bản chức năng tối giản: showroom, album theo thứ tự ảnh, đăng nhập, CRUD các module, upload ảnh, thiết kế khung 2D chung, tính giá, cắt vật liệu. Manifest PWA mới là khung, chưa có offline sync/service worker. Chưa có 3D thật, SEO prerender, AI, PDF, hay UI nghiệp vụ chuyên biệt. Trường dữ liệu CRUD dùng tiếng Anh để dễ map API; cần thay bằng form chuyên dụng khi làm UI.
-# mechanical-home-Fe
+1. Dùng Node.js phiên bản phù hợp với Vite 6, chạy `npm install`.
+2. Sao chép `.env.example` thành `.env`; đặt `VITE_API_BASE_URL` theo địa chỉ backend. `VITE_API_URL` cũ vẫn được hỗ trợ.
+3. Chạy `npm run dev`; build bằng `npm run build`, chạy kiểm thử phép tính bằng `npm test` và xem bản build bằng `npm run preview`.
+
+Không đưa secret vào biến `VITE_*`: chúng được đóng gói vào frontend. Backend phải tự xác thực và phân quyền.
+
+## Cloudflare Pages
+
+Build command: `npm run build`; output: `dist`. Đặt `VITE_API_BASE_URL` là URL HTTPS của backend và cấu hình CORS ở backend. `public/_redirects` hỗ trợ Vue Router history mode. Kiểm tra thực tế môi trường, HTTPS và API trước khi công khai.
+
+Tiến độ: [skill/task.md](skill/task.md). Tài liệu kỹ thuật: [docs](docs/). Ảnh tham khảo trên trang chủ lấy từ Pexels, không phải ảnh công trình Huân Lượng; xem [nguồn ảnh](docs/IMAGE_CREDITS.md).

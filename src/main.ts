@@ -1,1 +1,19 @@
-import {createApp} from 'vue'; import {createPinia} from 'pinia'; import {createRouter,createWebHistory} from 'vue-router'; import App from './App.vue'; import Showroom from './pages/Showroom.vue'; import Admin from './pages/Admin.vue'; import Tools from './pages/Tools.vue'; import './style.css'; const router=createRouter({history:createWebHistory(),routes:[{path:'/',component:Showroom},{path:'/admin/:module?',component:Admin},{path:'/tools',component:Tools}]}); createApp(App).use(createPinia()).use(router).mount('#app');
+import { createApp } from 'vue';
+import { createPinia } from 'pinia';
+import { createRouter, createWebHistory } from 'vue-router';
+import App from './App.vue';
+import './style.css';
+
+const router = createRouter({
+  history: createWebHistory(),
+  routes: [
+    { path: '/', component: () => import('./pages/Showroom.vue'), meta: { title: 'Nhôm Kính Huân Lượng' } },
+    { path: '/catalog/:id?', component: () => import('./pages/Catalog.vue'), meta: { title: 'Sản phẩm | Nhôm Kính Huân Lượng' } },
+    { path: '/admin/:module?', component: () => import('./pages/Admin.vue'), meta: { title: 'Quản lý xưởng | Huân Lượng' } },
+    { path: '/tools', component: () => import('./pages/Tools.vue'), meta: { title: 'Công cụ thiết kế | Huân Lượng' } },
+    { path: '/:pathMatch(.*)*', component: () => import('./pages/NotFound.vue'), meta: { title: 'Không tìm thấy trang | Huân Lượng' } },
+  ],
+  scrollBehavior(to, _from, savedPosition) { return savedPosition || (to.hash ? { el: to.hash } : { top: 0 }); },
+});
+router.afterEach(to => { document.title = String(to.meta.title || 'Nhôm Kính Huân Lượng'); });
+createApp(App).use(createPinia()).use(router).mount('#app');

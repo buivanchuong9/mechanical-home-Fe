@@ -1,0 +1,2 @@
+# Handoff
+Đọc AGENTS.md, STATUS.md, CURRENT_TASK.md, FEATURE_MATRIX.md, BLOCKERS.md và Git status. Door geometry tại `src/modules/design-studio/doorGeometry.ts` được SVG và component 3D dùng chung; 3D dynamic import tại `DoorPreview3D.vue`, có cleanup và fallback nếu WebGL không khả dụng. Ranh giới đầu vào chỉ bảo vệ renderer, không phải quy tắc gia công. User yêu cầu không tự kiểm thử web; 3D chưa xác minh runtime. `npm test` 11 test qua; build có cảnh báo chunk Three.js lớn. Backend chưa xác minh runtime.
