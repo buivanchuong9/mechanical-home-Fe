@@ -1,0 +1,1 @@
+<template><header><strong>NHÔM KÍNH HUÂN LƯỢNG</strong><nav><RouterLink to="/">Showroom</RouterLink> · <RouterLink to="/admin">Quản trị</RouterLink> · <RouterLink to="/tools">Công cụ</RouterLink></nav></header><main><RouterView/></main></template>

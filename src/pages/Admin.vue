@@ -1,0 +1,13 @@
+<script setup lang="ts">
+import {ref,computed,watch} from 'vue';import {useRoute} from 'vue-router';import {api} from '../core/api';import {modules} from '../modules/registry';
+const route=useRoute(), key=computed(()=>String(route.params.module||'products')), schema=computed(()=>modules[key.value]);
+const token=ref(sessionStorage.getItem('token')), password=ref(''), rows=ref<any[]>([]), form=ref<Record<string,any>>({}), id=ref(''), error=ref('');
+async function run(fn:()=>Promise<void>){error.value='';try{await fn()}catch(e){error.value=String(e)}}
+async function load(){if(!token.value||!schema.value)return;await run(async()=>{rows.value=await api('/api/admin/'+key.value)})}
+function reset(){id.value='';form.value={}}
+watch(key,()=>{reset();load()},{immediate:true});
+async function login(){await run(async()=>{const r=await api('/api/auth/login','POST',{password:password.value});sessionStorage.setItem('token',r.token);token.value=r.token;password.value='';await load()})}
+async function save(){await run(async()=>{await api('/api/admin/'+key.value+(id.value?'/'+id.value:''),id.value?'PUT':'POST',form.value);reset();await load()})}
+async function upload(e:Event){await run(async()=>{const files=(e.target as HTMLInputElement).files;if(!files)return;const urls=String(form.value.images||'').split(',').filter(Boolean);for(const file of files){const d=new FormData();d.append('file',file);const r=await api('/api/media','POST',d);urls.push(r.url)}form.value.images=urls.join(',')})}
+async function remove(row:any){if(confirm('Xóa bản ghi?'))await run(async()=>{await api('/api/admin/'+key.value+'/'+row.id,'DELETE');await load()})}
+</script><template><p class="error">{{error}}</p><section v-if="!token"><h2>Đăng nhập quản trị</h2><input v-model="password" type="password" placeholder="Mật khẩu"><button @click="login">Đăng nhập</button></section><template v-else><button @click="()=>{sessionStorage.removeItem('token');token=null;rows=[]}">Đăng xuất</button><nav class="grid"><RouterLink v-for="(m,k) in modules" :key="k" :to="'/admin/'+k">{{m.label}}</RouterLink></nav><section v-if="schema"><h2>{{schema.label}}</h2><form @submit.prevent="save"><label v-for="field in schema.fields" :key="field">{{field}} <input v-model="form[field]" :placeholder="field"></label><label v-if="schema.fields.includes('images')">Chụp / chọn ảnh <input type="file" accept="image/*" multiple @change="upload"></label><button>Lưu</button><button type="button" @click="reset">Thêm mới</button></form><article v-for="row in rows" :key="row.id"><pre>{{row.data}}</pre><button @click="()=>{id=row.id;form={...row.data}}">Sửa</button><button @click="remove(row)">Xóa</button></article></section></template></template>
