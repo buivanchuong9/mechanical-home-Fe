@@ -45,7 +45,7 @@ export function useCatalog() {
     });
   });
 
-  const pageSize = 12;
+  const pageSize = 1;
   const sorted = computed(() => {
     const list = [...visible.value];
     if (sort.value === 'name') {

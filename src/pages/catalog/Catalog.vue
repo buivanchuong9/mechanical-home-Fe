@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { computed, ref } from 'vue';
 import { catalogGroups } from '../../modules/catalog/groups';
 import { materialSamples } from '../../modules/catalog/samples';
 import { imageUrls } from '../../modules/catalog/types';
@@ -25,6 +26,16 @@ const {
   sort,
   visible,
 } = useCatalog();
+
+const bookProduct = computed(() => pageProducts.value[0]);
+const bookTurnDirection = ref<'next' | 'previous'>('next');
+
+function turnBook(direction: 'next' | 'previous') {
+  const nextPage = page.value + (direction === 'next' ? 1 : -1);
+  if (nextPage < 1 || nextPage > pageCount.value) return;
+  bookTurnDirection.value = direction;
+  page.value = nextPage;
+}
 </script>
 <template>
   <div class="catalog-page">
@@ -47,13 +58,14 @@ const {
         </nav>
         <div class="catalog-topic-grid">
           <RouterLink
-            v-for="group in catalogGroups"
+            v-for="(group, index) in catalogGroups"
             :key="group.id"
             class="catalog-topic-card"
             :class="{ active: activeGroup === group.id }"
             :to="{ path: '/catalog', query: { nhom: group.id } }"
             :aria-label="`Xem sản phẩm thuộc hạng mục ${group.label}`"
             :aria-current="activeGroup === group.id ? 'page' : undefined"
+            :style="{ animationDelay: `${index * 55}ms` }"
           >
             <img :src="group.image" alt="" loading="lazy" decoding="async">
             <span class="catalog-topic-card-title">{{ group.label }}</span>
@@ -177,25 +189,59 @@ const {
           <span>{{ visible.length }} sản phẩm</span>
         </div>
         <div v-if="!visible.length" class="empty-state">{{ products.length ? 'Chưa tìm thấy sản phẩm phù hợp. Hãy thử nhóm khác hoặc liên hệ để xem thêm mẫu.' : 'Sản phẩm đang được cập nhật. Liên hệ để xem thêm mẫu.' }}</div>
-        <div v-else class="product-grid">
-          <RouterLink v-for="product in pageProducts" :key="product.id" class="product-card" :to="'/catalog/' + encodeURIComponent(product.id)">
-            <div class="product-image">
-              <img v-if="imageUrls(product).length" :src="imageUrls(product)[0]" :alt="product.data.name || 'Sản phẩm'" loading="lazy">
-              <div v-else class="image-placeholder">NHÔM KÍNH HUÂN LƯỢNG</div>
-            </div>
-            <div class="product-info">
-              <span>{{ product.data.category || 'SẢN PHẨM' }}</span>
-              <h3>{{ product.data.name }}</h3>
-              <strong v-if="product.data.price !== undefined && product.data.price !== null && product.data.price !== ''">{{ product.data.price }} đ<span v-if="product.data.unit"> / {{ product.data.unit }}</span></strong>
-              <p v-else>Liên hệ để biết giá</p>
-            </div>
-          </RouterLink>
+        <div v-else class="catalog-book">
+          <div class="catalog-book-header">
+            <span>DANH MỤC SẢN PHẨM</span>
+            <span aria-live="polite">TRANG {{ String(page).padStart(2, '0') }} <i>/</i> {{ String(pageCount).padStart(2, '0') }}</span>
+          </div>
+          <Transition :name="`catalog-book-${bookTurnDirection}`" mode="out-in">
+            <article v-if="bookProduct" :key="bookProduct.id" class="catalog-book-spread">
+              <div class="catalog-book-image-page">
+                <div class="catalog-book-page-label">
+                  <span>{{ bookProduct.data.category || 'SẢN PHẨM' }}</span>
+                  <span>{{ String(page).padStart(2, '0') }}</span>
+                </div>
+                <div class="catalog-book-image">
+                  <img v-if="imageUrls(bookProduct).length" :src="imageUrls(bookProduct)[0]" :alt="bookProduct.data.name || 'Sản phẩm'" loading="lazy">
+                  <div v-else class="image-placeholder">NHÔM KÍNH HUÂN LƯỢNG</div>
+                </div>
+                <p class="catalog-book-image-caption">Hình ảnh sản phẩm · Huân Lượng</p>
+              </div>
+              <div class="catalog-book-info-page">
+                <div class="catalog-book-edition">THÔNG TIN SẢN PHẨM</div>
+                <h3>{{ bookProduct.data.name || 'Sản phẩm Huân Lượng' }}</h3>
+                <p class="catalog-book-description">{{ bookProduct.data.description || 'Liên hệ Huân Lượng để được tư vấn thông tin chi tiết và lựa chọn sản phẩm phù hợp với công trình của bạn.' }}</p>
+                <div class="catalog-book-facts">
+                  <div><span>Danh mục</span><strong>{{ bookProduct.data.category || 'Sản phẩm' }}</strong></div>
+                  <div v-if="bookProduct.data.brand"><span>Thương hiệu</span><strong>{{ bookProduct.data.brand }}</strong></div>
+                </div>
+                <div class="catalog-book-price">
+                  <span>GIÁ THAM KHẢO</span>
+                  <strong v-if="bookProduct.data.price !== undefined && bookProduct.data.price !== null && bookProduct.data.price !== ''">
+                    {{ bookProduct.data.price }} đ<small v-if="bookProduct.data.unit"> / {{ bookProduct.data.unit }}</small>
+                  </strong>
+                  <strong v-else>Liên hệ để biết giá</strong>
+                </div>
+                <RouterLink class="catalog-book-detail-link" :to="'/catalog/' + encodeURIComponent(bookProduct.id)">
+                  Xem chi tiết sản phẩm <span aria-hidden="true">→</span>
+                </RouterLink>
+              </div>
+            </article>
+          </Transition>
+          <nav class="catalog-book-controls" aria-label="Lật trang sản phẩm">
+            <button type="button" :disabled="page === 1" @click="turnBook('previous')">
+              <span aria-hidden="true">←</span> Trang trước
+            </button>
+            <span class="catalog-book-page-count">{{ String(page).padStart(2, '0') }} <i>/</i> {{ String(pageCount).padStart(2, '0') }}</span>
+            <button type="button" :disabled="page === pageCount" @click="turnBook('next')">
+              Trang sau <span aria-hidden="true">→</span>
+            </button>
+          </nav>
+          <div class="catalog-book-footer">
+            <span>NHÔM KÍNH HUÂN LƯỢNG</span>
+            <span>Khám phá sản phẩm · {{ visible.length }} sản phẩm</span>
+          </div>
         </div>
-        <nav v-if="pageCount > 1" class="catalog-pagination" aria-label="Phân trang sản phẩm">
-          <button :disabled="page === 1" @click="page--">Trang trước</button>
-          <span>Trang {{ page }} / {{ pageCount }}</span>
-          <button :disabled="page === pageCount" @click="page++">Trang sau</button>
-        </nav>
       </template>
     </div>
   </div>
