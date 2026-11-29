@@ -1,0 +1,26 @@
+.not-found {
+  max-width: 900px;
+  margin: auto;
+  min-height: 60vh;
+  padding: 100px 24px;
+}
+
+.not-found h1 {
+  font-size: clamp(42px,6vw,76px);
+  letter-spacing: -.05em;
+  line-height: 1.05;
+}
+
+.not-found p {
+  color: #69716b;
+  line-height: 1.7;
+  max-width: 500px;
+}
+
+.not-found>div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}

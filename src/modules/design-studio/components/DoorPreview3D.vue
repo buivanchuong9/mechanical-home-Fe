@@ -78,3 +78,5 @@ onBeforeUnmount(() => {
 });
 </script>
 <template><div class="door-3d" ref="host"><p v-if="unavailable" class="door-3d-error" role="status">Thiết bị không hỗ trợ xem 3D. Vui lòng chuyển về chế độ 2D.</p></div></template>
+
+<style scoped src="./DoorPreview3D.css"></style>

@@ -1,0 +1,64 @@
+.product-editor .upload-control {
+  margin: 0 0 18px;
+}
+
+.editor-intro {
+  color: #69716b;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.editor-images {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.editor-image {
+  width: 98px;
+  flex: none;
+  border: 1px solid #e0e4df;
+  background: #f7f8f6;
+}
+
+.editor-image img {
+  width: 96px;
+  height: 82px;
+  object-fit: cover;
+}
+
+.editor-image > div {
+  display: flex;
+}
+
+.editor-image button {
+  flex: 1;
+  background: #fff;
+  border: 0;
+  border-top: 1px solid #e0e4df;
+  min-height: 36px;
+  color: #4a504e;
+}
+
+.editor-advanced {
+  border-top: 1px solid #e6eae5;
+  margin-top: 22px;
+  padding-top: 18px;
+}
+
+.editor-advanced summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 750;
+  color: #a64a1e;
+}
+
+.editor-advanced .form-grid {
+  margin-top: 18px;
+}
+
+.editor-description {
+  grid-column: 1 / -1;
+}

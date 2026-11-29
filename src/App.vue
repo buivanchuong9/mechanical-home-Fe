@@ -11,7 +11,7 @@ watch(() => route.fullPath, () => { menuOpen.value = false; });
   <header class="site-header">
     <RouterLink class="brand" to="/" aria-label="Nhôm kính Huân Lượng - trang chủ">
       <img class="brand-logo" src="/images/logo.jpg" alt="" width="64" height="64">
-      <span><strong>HUÂN LƯỢNG</strong><small>NHÔM KÍNH & CƠ KHÍ</small></span>
+      <span><strong>NHÔM KÍNH HUÂN LƯỢNG</strong><small>NHÔM KÍNH & CƠ KHÍ</small></span>
     </RouterLink>
     <button class="menu-toggle" type="button" :aria-expanded="menuOpen" aria-controls="main-nav" @click="menuOpen = !menuOpen">{{ menuOpen ? 'Đóng' : 'Menu' }} <span aria-hidden="true">{{ menuOpen ? '×' : '☰' }}</span></button>
     <nav id="main-nav" class="main-nav" :class="{ 'is-open': menuOpen }" aria-label="Điều hướng chính">
