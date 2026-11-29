@@ -43,10 +43,24 @@ const {
           <p>Tìm cửa, vật liệu hoàn thiện và phụ kiện phù hợp cho công trình của bạn.</p>
         </div>
         <nav class="catalog-topic-list" aria-label="Lọc theo nhóm">
-          <RouterLink :to="{ path: '/catalog' }" :class="{ active: !activeGroup }">Tất cả</RouterLink>
-          <RouterLink v-for="group in catalogGroups" :key="group.id" :to="{ path: '/catalog', query: { nhom: group.id } }" :class="{ active: activeGroup === group.id }">{{ group.label }}</RouterLink>
+          <RouterLink :to="{ path: '/catalog' }" :class="{ active: !activeGroup }">Tất cả hạng mục</RouterLink>
         </nav>
-        <p class="catalog-topic-note">Các nhóm giúp tìm trong sản phẩm đã công khai. Liên hệ nếu bạn chưa tìm thấy mẫu cần xem.</p>
+        <div class="catalog-topic-grid">
+          <RouterLink
+            v-for="group in catalogGroups"
+            :key="group.id"
+            class="catalog-topic-card"
+            :class="{ active: activeGroup === group.id }"
+            :to="{ path: '/catalog', query: { nhom: group.id } }"
+            :aria-label="`Xem sản phẩm thuộc hạng mục ${group.label}`"
+            :aria-current="activeGroup === group.id ? 'page' : undefined"
+          >
+            <img :src="group.image" alt="" loading="lazy" decoding="async">
+            <span class="catalog-topic-card-title">{{ group.label }}</span>
+            <span class="catalog-topic-card-arrow" aria-hidden="true">↗</span>
+          </RouterLink>
+        </div>
+        <p class="catalog-topic-note">Chọn hạng mục để lọc sản phẩm. Ảnh mang tính tham khảo; mẫu và cấu hình thực tế có thể khác.</p>
       </section>
 
       <section v-if="!route.params.id && (!activeGroup || activeGroup === 'van-go' || activeGroup === 'tran-trang-tri')" class="material-samples">
