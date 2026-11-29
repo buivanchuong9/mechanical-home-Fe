@@ -10,3 +10,4 @@
 - Sau cập nhật showroom: `npm run build`, `npm test` (6 test) và `git diff --check` thành công. Đã xem hero desktop trong Safari; responsive chưa kiểm tra. Người dùng yêu cầu dừng tự kiểm tra web.
 - Catalogue nhóm hạng mục: 8 unit test qua (bao gồm kiểm tra tiếng Việt có/không dấu và tránh trùng từ), build và `git diff --check` qua. Không chạy browser theo yêu cầu.
 - Door designer: `npm test` 11 test đạt, trong đó 3 test hình học/validation; build đạt nhưng cảnh báo chunk 3D lớn, dynamic import chỉ khi chọn 3D. Chưa kiểm tra WebGL, accessibility hoặc responsive runtime theo yêu cầu không tự kiểm thử web.
+- Sau tích hợp logo và 11 ảnh chủ xưởng: `npm run build` và `git diff --check` thành công. Chưa kiểm tra browser theo yêu cầu người dùng.

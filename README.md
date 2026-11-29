@@ -14,4 +14,4 @@ Không đưa secret vào biến `VITE_*`: chúng được đóng gói vào front
 
 Build command: `npm run build`; output: `dist`. Đặt `VITE_API_BASE_URL` là URL HTTPS của backend và cấu hình CORS ở backend. `public/_redirects` hỗ trợ Vue Router history mode. Kiểm tra thực tế môi trường, HTTPS và API trước khi công khai.
 
-Tiến độ: [skill/task.md](skill/task.md). Tài liệu kỹ thuật: [docs](docs/). Ảnh tham khảo trên trang chủ lấy từ Pexels, không phải ảnh công trình Huân Lượng; xem [nguồn ảnh](docs/IMAGE_CREDITS.md).
+Tiến độ: [skill/task.md](skill/task.md). Tài liệu kỹ thuật: [docs](docs/). Logo, ảnh công trình và mẫu do chủ xưởng cung cấp; một số ảnh trang trí là ảnh tham khảo Pexels, xem [nguồn ảnh](docs/IMAGE_CREDITS.md).

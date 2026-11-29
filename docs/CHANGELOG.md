@@ -10,3 +10,4 @@
 - Tinh chỉnh trang chủ với ảnh tham khảo Pexels, typography thống nhất, bố cục giải pháp và GSAP lazy-load; nguồn ảnh tại IMAGE_CREDITS.md.
 - Thêm nhóm catalogue cửa thủy lực, vân gỗ, trần/tấm ốp, cổng, lan can và phụ kiện; nhóm lọc dữ liệu công khai, không tạo record sản phẩm.
 - Thêm bản xem trước cửa 2D/3D từ hình học dùng chung, kiểm tra đầu vào và kiểm thử đơn vị; không dùng cho gia công.
+- Tích hợp logo, ba ảnh công trình và tám mẫu vật liệu do chủ xưởng cung cấp; các mẫu hiển thị độc lập với API sản phẩm.

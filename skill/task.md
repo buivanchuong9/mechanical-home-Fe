@@ -18,7 +18,7 @@ Ký hiệu: ✅ hoàn tất trong phạm vi ghi rõ · 🟡 đang làm / một p
 - 🟡 Đã bổ sung token màu cơ bản, shell điều hướng responsive và phong cách chung; shared components, layout chuyên biệt và theme management chưa hoàn thành.
 
 ## Phase 2 — Website showroom: 🟡
-- 🟡 Đã thiết kế lại trang chủ với hero, điều hướng di động, sản phẩm, công trình, quy trình, liên hệ và trạng thái tải/lỗi riêng; ảnh trang chủ là ảnh tham khảo Pexels, được ghi chú rõ. Các luồng API chưa xác minh với backend.
+- 🟡 Đã thiết kế lại trang chủ với hero, điều hướng di động, sản phẩm, công trình, quy trình, liên hệ và trạng thái tải/lỗi riêng; logo, ảnh hero, ảnh công trình và mẫu đã dùng tệp do chủ xưởng cung cấp; các ảnh Pexels khác được ghi chú tham khảo. Các luồng API chưa xác minh với backend.
 - 🟡 Catalog và chi tiết sản phẩm: có nhóm cửa thủy lực, vân gỗ, trần/tấm ốp, phụ kiện; tìm kiếm, lọc, sắp xếp, phân trang client và ảnh thu nhỏ. Nhóm lọc theo tên/mô tả sản phẩm đã công khai; chưa xác minh browser/backend. Project detail, vật liệu, motion nâng cao và SEO đầy đủ chưa làm.
 
 ## Phase 3 — Workshop core: 🟡
