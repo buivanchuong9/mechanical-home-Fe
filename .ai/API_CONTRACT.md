@@ -9,4 +9,4 @@
 - `POST /api/tools/cut`: bearer token, stock/kerf/cuts integer mm; tối đa 1.000 đoạn, mỗi đoạn cộng kerf không vượt stock. Trả `{method,bars:[{pieces,remaining}],count}`; first-fit decreasing, không đảm bảo tối ưu toàn cục.
 - `attendance`: worker, date YYYY-MM-DD, session `morning` hoặc `afternoon`, dailyRate >= 0; unique theo thợ/ngày/buổi. Không có API transaction ghi cả ngày.
 
-Cần kiểm tra chạy thực tế, CORS, lỗi, authorization và các schema nghiệp vụ còn lại trước khi coi tích hợp là verified.
+Smoke test Docker Compose local đã xác nhận `/health`, login, authorization, CRUD sản phẩm, lọc sản phẩm public, tính giá, tính cắt và CORS từ `http://localhost:5173`. `projects-public`, inquiry, upload ảnh và các module CRUD còn lại chưa được kiểm thử tích hợp đầy đủ.

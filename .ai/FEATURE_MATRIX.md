@@ -12,6 +12,6 @@ Các trạng thái không hàm ý backend đã được xác minh.
 | Route splitting | IMPLEMENTED_UNVERIFIED | Bundle tách theo route; chưa browser smoke test |
 | PWA | SCAFFOLD_ONLY | Có manifest, chưa có service worker/offline sync |
 | 3D, workflow nghiệp vụ chuyên biệt, SEO nâng cao | NOT_IMPLEMENTED | Chưa có implementation |
-| Backend contracts | IMPLEMENTED_UNVERIFIED | Đã đọc backend cùng cấp; chưa kiểm thử runtime |
+| Backend contracts | PARTIAL | Runtime local đã kiểm tra health, login, CRUD/public products, price/cut và CORS; projects, inquiries, upload và các module còn lại chưa kiểm thử tích hợp đầy đủ |
 
 | Form sản phẩm, đo đạc, chấm công | PARTIAL | Có UI chuyên biệt; API/runtime chưa xác minh, chưa có offline draft hay giao dịch cả ngày |

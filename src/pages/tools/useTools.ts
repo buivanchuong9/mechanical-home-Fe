@@ -1,6 +1,7 @@
 import { computed, ref, watch } from 'vue';
 import { api } from '../../core/api';
 import { areaInSquareMetres, nonNegativeNumber, parseCutLengths, positiveNumber, validCutPlan, validPanels } from '../../modules/design-studio/calculations';
+import { designTemplates, getDesignTemplate, type DesignType } from '../../modules/design-studio/designTypes';
 import { createDoorGeometry, validateDoorParameters } from '../../modules/design-studio/doorGeometry';
 
 type PriceResult = { area: number; total: number };
@@ -10,10 +11,10 @@ export function useTools() {
   const view3d = ref(false);
   const width = ref<number>(2400);
   const height = ref<number>(2200);
-  const panels = ref<number>(4);
+  const panels = ref<number>(getDesignTemplate('door').defaultPanels);
   const quantity = ref<number>(1);
   const rate = ref<number>(0);
-  const type = ref('door');
+  const type = ref<DesignType>('door');
   const color = ref('#444444');
   const stock = ref<number>(6000);
   const kerf = ref<number>(3);
@@ -38,10 +39,13 @@ export function useTools() {
     cutError.value = '';
   });
 
-  const templates = [
-    ['door', 'Cửa đi'], ['window', 'Cửa sổ'], ['roller', 'Cửa cuốn'], ['ceiling', 'Trần nhà'],
-    ['railing', 'Lan can'], ['stairs', 'Cầu thang'], ['fence', 'Hàng rào'], ['gate', 'Cửa cổng'], ['partition', 'Vách ngăn'],
-  ];
+  const templates = designTemplates.map(template => [template.id, template.label] as const);
+  const templateLabel = computed(() => getDesignTemplate(type.value).label);
+  const panelLabel = computed(() => getDesignTemplate(type.value).panelLabel);
+  watch(type, value => {
+    panels.value = getDesignTemplate(value).defaultPanels;
+    view3d.value = false;
+  });
   const doorParameters = computed(() => ({ width: width.value, height: height.value, panels: panels.value, color: color.value }));
   const doorGeometry = computed(() => createDoorGeometry(doorParameters.value));
   const doorError = computed(() => validateDoorParameters(doorParameters.value));
@@ -52,9 +56,6 @@ export function useTools() {
     && Number.isFinite(areaInSquareMetres(width.value, height.value) * quantity.value * rate.value));
   const parsedCuts = computed(() => parseCutLengths(cuts.value));
   const cuttingValid = computed(() => validCutPlan(stock.value, kerf.value, parsedCuts.value));
-  const scale = computed(() => dimensionsValid.value ? Math.min(300 / width.value, 200 / height.value) : 0);
-  const previewWidth = computed(() => dimensionsValid.value ? width.value * scale.value : 0);
-  const previewHeight = computed(() => dimensionsValid.value ? height.value * scale.value : 0);
   const area = computed(() => dimensionsValid.value ? areaInSquareMetres(width.value, height.value) : 0);
   const estimate = computed(() => pricingValid.value ? area.value * quantity.value * rate.value : 0);
 
@@ -116,17 +117,17 @@ export function useTools() {
     estimate,
     height,
     kerf,
+    panelLabel,
     panels,
     parsedCuts,
     priceError,
     priceLoading,
     priceResult,
     pricingValid,
-    previewHeight,
-    previewWidth,
     quantity,
     rate,
     stock,
+    templateLabel,
     templates,
     type,
     view3d,

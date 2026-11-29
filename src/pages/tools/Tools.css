@@ -185,6 +185,11 @@
   padding: 40px;
 }
 
+.drawing-area-editor {
+  display: block;
+  padding: 24px;
+}
+
 .drawing-area svg {
   width: min(100%,570px);
   max-height: 450px;
@@ -259,6 +264,9 @@
   .drawing-area {
     min-height: 280px;
     padding: 20px;
+  }
+  .drawing-area-editor {
+    padding: 16px;
   }
   .viewport-head {
     padding: 20px;

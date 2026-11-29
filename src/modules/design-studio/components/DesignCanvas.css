@@ -1,0 +1,113 @@
+.design-canvas-editor {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  gap: 12px;
+}
+
+.design-canvas-tools {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid #e0e4df;
+  background: #fbfcfa;
+}
+
+.design-canvas-help strong,
+.design-canvas-help span {
+  display: block;
+}
+
+.design-canvas-help strong {
+  color: #303832;
+  font-size: 13px;
+}
+
+.design-canvas-help span {
+  margin-top: 5px;
+  color: #6c756e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.design-canvas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.design-canvas-actions button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #ccd3cc;
+  background: #fff;
+  color: #343b36;
+  font-size: 12px;
+  font-weight: 650;
+  transition: background-color .18s, border-color .18s, color .18s;
+}
+
+.design-canvas-actions button:hover:not(:disabled) {
+  border-color: #222824;
+  background: #222824;
+  color: #fff;
+}
+
+.design-canvas-actions button:disabled {
+  opacity: .48;
+  cursor: default;
+}
+
+.design-canvas-actions .design-canvas-download {
+  margin-left: auto;
+  border-color: #d65b22;
+  color: #a74419;
+}
+
+.design-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  background: #f4f6f3;
+  touch-action: none;
+  user-select: none;
+}
+
+.design-canvas .design-mark {
+  cursor: grab;
+  outline: none;
+  touch-action: none;
+}
+
+.design-canvas .design-mark:active,
+.design-canvas .design-mark.is-selected {
+  cursor: grabbing;
+}
+
+.design-canvas .design-mark:focus-visible .selection-highlight {
+  opacity: .55;
+}
+
+.design-canvas-note {
+  margin: 0;
+  color: #737c75;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+@media (max-width: 700px) {
+  .design-canvas-tools {
+    padding: 12px;
+  }
+
+  .design-canvas-actions button {
+    min-height: 44px;
+    padding: 8px 10px;
+  }
+
+  .design-canvas-actions .design-canvas-download {
+    width: 100%;
+    margin-left: 0;
+  }
+}
